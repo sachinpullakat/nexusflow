@@ -1,7 +1,7 @@
 # NexusFlow
 Run dependent tasks across workers and recover unfinished work when a worker disappears.
 
-[v1.0.0](https://github.com/sachinpullakat/nexusflow/releases/tag/v1.0.0) · [Hosted multi-node test](https://github.com/sachinpullakat/nexusflow/actions/runs/50982684445) · **[Explore the read-only demo](https://public-demo-orcin.vercel.app)** · Select `sync` to inspect both attempts in a recorded run. No login required.
+[v1.0.0](https://github.com/sachinpullakat/nexusflow/releases/tag/v1.0.0) · [Hosted multi-node test](https://github.com/sachinpullakat/nexusflow/actions/runs/50982684445) · **[Run the interactive demo](https://public-demo-orcin.vercel.app)** · Choose **Run live in browser** to watch the Go engine recover a lost lease and retry `sync`. The fixed example runs in memory via WebAssembly. Switch back to the recorded database-backed run at any time. [Build and hosting details](docs/cloud.md).
 
 NexusFlow is a Go workflow engine for exploring a concrete question. If a worker disappears after starting a task, how can another worker finish it without accepting a late result from the first?
 

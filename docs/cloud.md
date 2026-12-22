@@ -1,6 +1,37 @@
 # Hosting NexusFlow
 
-## Public read-only demo
+## Public demo on Vercel Hobby
+
+Choose **Run live in browser** to execute a fresh order using the Go engine compiled to WebAssembly. A dedicated browser worker owns one in-memory execution. Two Go goroutines can process independent tasks. The first reservation claim is deliberately abandoned, so lease expiry and retry timing come from the engine. The demo accepts no workflow input, makes no API calls and has no persistent history. Leaving the tab can suspend timers. The workflow has an 18-second limit and the page terminates the worker after 25 seconds. A recording remains available if the engine cannot load.
+
+### Reproduce the interactive build
+
+Install Go and Node as described in the [quick start](../README.md#run-locally). Use a clean checkout with NEXT_PUBLIC_API_ORIGIN unset. Run these commands from the repository root in PowerShell.
+
+```powershell
+npm.cmd --prefix web ci
+node scripts/build-browser.mjs
+$env:STANDALONE_DASHBOARD='1'
+npm.cmd --prefix web run build
+Remove-Item Env:STANDALONE_DASHBOARD
+node tests/recorded.cjs
+```
+
+The browser check requires Python 3 and the Playwright setup in the README. The build script writes the Go runtime shim, license and engine to ignored web/public/demo. Run it before deploying with the Vercel CLI. A plain Git import without this step only serves the recording. The Docker console continues to use the authenticated API.
+
+### Free hosting assessment
+
+| Option | Fit for the distributed stack |
+| --- | --- |
+| [Render Free](https://render.com/docs/free) | Free web services sleep after inactivity. The free tier excludes background workers and its PostgreSQL expires after 30 days. |
+| [Koyeb Free](https://www.koyeb.com/docs/reference/instances) | The free instance cannot run a Worker Service. Combining web and worker lifecycles would interrupt work during sleep. |
+| [Neon Free](https://neon.com/pricing) | 100 CU-hours per project per month. With polling that prevents suspension, even 0.25 CU for 720 hours needs 180 CU-hours. Suitable for intermittent demos if compute is stopped between sessions. |
+| [Supabase Free](https://supabase.com/pricing) | Managed PostgreSQL is a candidate for a small demo. Separate compute is still needed for both Go processes. |
+| [Oracle Always Free](https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm) | A single eligible VM could run Compose with private PostgreSQL. Idle instances can be reclaimed. No authenticated tenancy or available free capacity was verified. A single host would share one failure domain. |
+
+The current [Vercel Hobby](https://vercel.com/docs/plans/hobby) deployment uses static hosting for personal demonstration. Downloading the engine consumes transfer quota. Visitors supply their own compute. No persistent services run inside functions. A future server-backed demo needs a bounded submission API with shared rate limits and a retention policy before public access.
+
+### Recorded evidence
 
 The [public Vercel demo](https://public-demo-orcin.vercel.app) uses the Next.js static export. With no API origin it displays the 26 events in [recording.json](../web/app/recording.json). The recorder stopped a local worker after a lease, started another and required both recovery and a transient retry. No form accepts arbitrary work in this mode. The page needs no database or credentials. To regenerate it, build the Go binaries, set DATABASE_URL to a disposable database with no other workers, run `node scripts/record-demo.mjs` and review the JSON before committing.
 

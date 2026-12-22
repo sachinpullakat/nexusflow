@@ -1,6 +1,6 @@
 # NexusFlow release report
 
-[Public repository](https://github.com/sachinpullakat/nexusflow) · [Read-only demo](https://public-demo-orcin.vercel.app) · [Portfolio](PORTFOLIO_RELEASE.md)
+[Public repository](https://github.com/sachinpullakat/nexusflow) · [Interactive demo](https://public-demo-orcin.vercel.app) · [Portfolio](PORTFOLIO_RELEASE.md)
 
 ## Publication and hosted checks
 
@@ -20,7 +20,17 @@
 | Database transport | Coordinator and worker containers used a disposable PostgreSQL 16 database on an internal Docker network. With REQUIRE_DB_TLS enabled, pg_stat_ssl showed six TLS 1.3 sessions. /ready returned ready on PORT 18991. This exercised encryption with a self-signed certificate. Server identity verification was outside this test. |
 | Local multi-node evidence | [Captured test](docs/multi-node-validation.txt) on one host recovered four interrupted leases. Completion at 23.419 s preceded observed Unknown readiness at 45.313 s. CPU HPA scaled 2 → 5 → 2 during and after 2,352 synthetic tasks. The database stayed on the survivor. |
 
-## Public deployment
+## Public deployment after v1.0.0
+
+**Live browser execution verified.** On the public Vercel Hobby alias, Playwright started a fresh order, observed RUNNING and SUCCEEDED, verified the expired reservation lease and transient sync failure, checked two attempts for each and counted four successful DAG nodes. At 390 px it started another run, stopped it and returned to the recording without horizontal overflow. No /v1/ requests were observed. The downloaded WebAssembly file matched the locally compiled SHA-256 digest.
+
+The [browser entry point](cmd/browser/main_js_wasm.go) uses the same Go engine as the distributed deployment. It intentionally abandons a claim and executes simulated jobs in memory. Only one fixed workflow runs at a time per page. The workflow timeout is 18 seconds with a 25-second browser watchdog. No remote work queue, database credentials or arbitrary submissions are exposed. The 26-event recording remains separate. The v1.0.0 tag predates this addition.
+
+**Checks.** Formatting, Go vet including the WebAssembly target, isolated PostgreSQL tests, ESLint, TypeScript and a standalone Next.js build passed. The first Go suite run failed because the isolated database used the wrong port. It passed on rerun with the test server explicitly bound to loopback port 55440. The release race and multi-node results above apply to the tagged distributed stack.
+
+**Free hosting decision.** [Provider comparison and reproduction](docs/cloud.md) covers Render, Koyeb, Neon, Supabase, Oracle and Vercel. Render and Koyeb exclude dedicated workers from free compute. Continuous polling at 0.25 CU for 30 days would require 180 CU-hours against Neon's 100 free. Supabase would still need compute. A free Oracle VM is a potential single-host option without verified account access or capacity. No suitable authenticated free backend was available. The existing Vercel Hobby project serves static assets. No paid plan or infrastructure was activated.
+
+### Original release verification
 
 The Vercel Hobby project built from `web` and returned HTTP 200 with frame denial and content sniffing disabled. Playwright opened the public alias, selected sync, verified two attempts, checked the absence of input fields and API calls, and checked for overflow at 390 px. The recording contains 26 genuine local events. Public visitors cannot submit work. Live submission and execution updates were exercised locally only.
 

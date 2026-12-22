@@ -14,7 +14,7 @@ const assert = require("node:assert/strict");
         "--bind",
         "127.0.0.1",
         "--directory",
-        ".tools/public-demo",
+        "web/out",
       ],
       { windowsHide: true },
     );
@@ -31,7 +31,7 @@ const assert = require("node:assert/strict");
     );
     const page = await browser.newPage();
     let calls = 0;
-    page.on("request", (r) => {
+    page.context().on("request", (r) => {
       if (new URL(r.url()).pathname.startsWith("/v1/")) calls++;
     });
     page.setDefaultTimeout(12000);
@@ -43,14 +43,38 @@ const assert = require("node:assert/strict");
     await page.locator(".react-flow__node").filter({ hasText: "sync" }).click();
     await page.getByText("sync · 2 attempts").waitFor();
     assert.equal(await page.locator("input,textarea").count(), 0);
+    const click = (name) =>
+      page.getByRole("button", { name, exact: true }).click();
+    await click("Run live in browser");
+    await page.getByText("Browser run · RUNNING").waitFor();
+    await page.getByText("reserve · 1 attempt", { exact: true }).waitFor();
+    await page.getByText("Browser run · SUCCEEDED").waitFor({ timeout: 22000 });
+    await page.getByText("reserve · 2 attempts").waitFor();
+    await page
+      .getByText(/lease expired/)
+      .first()
+      .waitFor();
+    await page.locator(".react-flow__node").filter({ hasText: "sync" }).click();
+    await page.getByText("sync · 2 attempts").waitFor();
+    await page
+      .getByText(/transient failure/)
+      .first()
+      .waitFor();
+    assert.equal(await page.locator(".react-flow__node .SUCCEEDED").count(), 4);
     await page.setViewportSize({ width: 390, height: 844 });
+    await click("Run again");
+    await page.getByText("Browser run · RUNNING").waitFor();
+    await click("Stop and view recording");
+    await page.getByText("Recorded demo · Read only").waitFor();
     assert(
       await page.evaluate(
         () => document.documentElement.scrollWidth <= innerWidth,
       ),
     );
     assert.equal(calls, 0);
-    console.log("Recorded demo passed on desktop and mobile, no API requests");
+    console.log(
+      "Lease recovery, retry, four successes, mobile stop, recording and zero API calls passed",
+    );
   } finally {
     await browser?.close();
     if (server) server.kill();

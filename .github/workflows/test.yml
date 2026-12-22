@@ -39,6 +39,12 @@ jobs:
       - run: npm install --prefix .tools playwright@1.58.2 && .tools/node_modules/.bin/playwright install --with-deps chromium
       - run: cd web && npm ci && npm run lint && npm run typecheck && npm run build
       - run: node tests/e2e.cjs && node tests/console.cjs && node tests/trace.cjs
+      - name: Verify browser-only Go engine and recovery demo
+        run: |
+          GOOS=js GOARCH=wasm go vet ./cmd/browser
+          node scripts/build-browser.mjs
+          STANDALONE_DASHBOARD=1 npm --prefix web run build
+          node tests/recorded.cjs
       - run: go run golang.org/x/vuln/cmd/govulncheck@v1.11.0 ./cmd/... ./internal/... ./pkg/...
       - name: Validate stack and observability
         run: |

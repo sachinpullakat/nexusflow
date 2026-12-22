@@ -1,4 +1,5 @@
 .tools/
+web/public/demo/
 .env
 *.exe
 node_modules/

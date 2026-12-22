@@ -1,6 +1,6 @@
 # NexusFlow | Fault-tolerant distributed workflow engine
 
-[Source](https://github.com/sachinpullakat/nexusflow) · [Explore a recorded execution](https://public-demo-orcin.vercel.app) · [Test evidence](FINAL_ENGINEERING_REPORT.md)
+[Source](https://github.com/sachinpullakat/nexusflow) · [Run the browser demo](https://public-demo-orcin.vercel.app) · [Test evidence](FINAL_ENGINEERING_REPORT.md)
 
 NexusFlow runs dependent jobs across concurrent workers. When a worker disappears, another can finish its work while the engine rejects stale results.
 
@@ -40,4 +40,4 @@ Imagine checkout reserves stock, charges a payment and issues a receipt. What ha
 
 ## Visuals and boundaries
 
-Use the [DAG console](docs/console.png) as the thumbnail. Follow with the [checkout view](docs/dashboard.png) and [Grafana dashboard](docs/grafana.png). Label each as local. The public demo is read-only. Handlers are simulated, execution is at least once, and the lab does not establish database failover, multi-host availability or production capacity.
+Use the [DAG console](docs/console.png) as the thumbnail. Follow with the [checkout view](docs/dashboard.png) and [Grafana dashboard](docs/grafana.png). Label each as local. The demo runs a fixed workflow using Go WebAssembly in a browser worker. The recorded run remains available. There is no shared backend or persistent browser history. Handlers are simulated, execution is at least once, and the lab does not establish database failover, multi-host availability or production capacity.

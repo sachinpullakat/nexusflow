@@ -604,8 +604,39 @@ function Console({
   );
 }
 function Recorded() {
-  const r: Run = recording;
+  const [live, setLive] = useState<Run | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const r: Run = live || recording;
   const [task, pick] = useState("reserve");
+  useEffect(() => {
+    if (!busy) return;
+    let worker: globalThis.Worker | undefined;
+    function failed() {
+      setLive(null);
+      setBusy(false);
+      setError(
+        "The browser run stopped. Showing the recording. Try again in an active tab.",
+      );
+    }
+    const timer = setTimeout(failed, 25000);
+    try {
+      worker = new window.Worker("/demo/worker.js");
+      worker.onerror = failed;
+      worker.onmessage = ({ data }) => {
+        if (data === "error") return failed();
+        const next: Run = JSON.parse(data);
+        setLive(next);
+        if (next.State !== "RUNNING") setBusy(false);
+      };
+    } catch {
+      failed();
+    }
+    return () => {
+      clearTimeout(timer);
+      worker?.terminate();
+    };
+  }, [busy]);
   const elapsed = (s: string) =>
     ((Date.parse(s) - Date.parse(r.Created)) / 1000).toFixed(3);
   return (
@@ -613,17 +644,68 @@ function Recorded() {
       <header>
         <Brand />
         <span className="grow" />
-        <strong>Recorded demo · Read only</strong>
+        <strong aria-live="polite">
+          {live ? "Browser run · " + live.State : "Recorded demo · Read only"}
+        </strong>
       </header>
       <div className="bar">
         <h1>Recovering an order</h1>
         <a href="https://github.com/sachinpullakat/nexusflow">View source ↗</a>
       </div>
-      <p>
-        This local run took {elapsed(r.Updated)} seconds. We stopped a worker
-        after it claimed inventory. When its lease expired, another worker
-        finished the reservation. Payment and sync could then run together.
-      </p>
+      {process.env.NEXT_PUBLIC_BROWSER_DEMO === "true" && (
+        <section style={{ marginBottom: 16 }}>
+          <header>
+            <button
+              className="primary"
+              disabled={busy}
+              onClick={() => {
+                pick("reserve");
+                setLive(null);
+                setError("");
+                setBusy(true);
+              }}
+            >
+              {busy
+                ? live
+                  ? "Running…"
+                  : "Loading engine…"
+                : live
+                  ? "Run again"
+                  : "Run live in browser"}
+            </button>
+            {(live || busy) && (
+              <button
+                onClick={() => {
+                  setBusy(false);
+                  setLive(null);
+                  pick("reserve");
+                }}
+              >
+                {busy ? "Stop and view recording" : "View recording"}
+              </button>
+            )}
+            Go · WebAssembly · In memory only
+          </header>
+          <p>
+            Run four simulated tasks in this tab. The first worker abandons a
+            six-second lease. Watch another claim inventory and retry sync. No
+            server or database is involved.
+          </p>
+          {error && <p role="alert">{error}</p>}
+        </section>
+      )}
+      {live ? (
+        <p aria-live="polite">
+          Run {r.ID} · {elapsed(r.Updated)}s at last event · {r.Events.length}{" "}
+          events
+        </p>
+      ) : (
+        <p>
+          This local run took {elapsed(r.Updated)} seconds. We stopped a worker
+          after it claimed inventory. When its lease expired, another worker
+          finished the reservation. Payment and sync could then run together.
+        </p>
+      )}
       <section>
         <header>
           <h2>Order / v1</h2>
@@ -633,7 +715,8 @@ function Recorded() {
         </header>
         <Graph r={r} pick={pick} />
         <h2>
-          {task} · {r.Slots[task].Attempt} attempts
+          {task} · {r.Slots[task].Attempt}{" "}
+          {r.Slots[task].Attempt === 1 ? "attempt" : "attempts"}
         </h2>
         {r.Events.filter((e) => e.Task === task).map((e, i) => (
           <footer key={i}>
@@ -645,7 +728,10 @@ function Recorded() {
         ))}
       </section>
       <section style={{ marginTop: 18 }}>
-        <h2>Workflow timeline · {r.Events.length} recorded events</h2>
+        <h2>
+          Workflow timeline · {r.Events.length} {live ? "browser" : "recorded"}{" "}
+          events
+        </h2>
         {r.Events.map((e, i) => (
           <footer key={i}>
             <code>+{elapsed(e.At)}s</code>
