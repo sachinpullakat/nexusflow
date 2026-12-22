@@ -28,7 +28,7 @@ The clean rerun of `node tests/kind.mjs --multi` exited 0. See [captured test ou
 
 ### CI verification
 
-The workspace has no Git remote or commit. No repository was published and no hosted workflow was dispatched. The workflow now has read-only repository permissions and a manual multi_node input. Push and pull request checks retain the smaller single-node test. Actionlint v1.7.7 passed locally. Strict Kubeconform validation passed all eight resources against Kubernetes 1.32.0.
+For publication, hosted results and live demo verification see the [release report](RELEASE_REPORT.md). The workflow now has read-only repository permissions and a manual multi_node input. Push and pull request checks retain the smaller single-node test. Actionlint v1.7.7 passed locally. Strict Kubeconform validation passed all eight resources against Kubernetes 1.32.0.
 
 - Local Windows checks passed with an isolated PostgreSQL 19 instance. Ran gofmt -l cmd pkg internal, go vet ./... and go test -count=1 ./.... The vulnerability scan found no reachable issues in cmd, internal or pkg.
 - Linux checks used Dockerfile build stages and PostgreSQL 16 on a private Docker network. Formatting, go vet, go test -count=1 -race -cover ./..., command builds, ESLint and TypeScript passed. Package coverage was 92.7% engine, 38.3% coordinator and 84.2% telemetry. These are local reproductions of workflow steps. GitHub runner setup, repository checkout and event triggers were not tested.
@@ -54,7 +54,7 @@ The workspace has no Git remote or commit. No repository was published and no ho
 
 The initial Compose run passed, but kind's all-platform image import failed with a missing content digest. Docker Desktop had cached a multi-platform index without all referenced platform content. tests/kind.mjs now inspects the application image platform, saves the application and PostgreSQL images together with docker image save --platform and imports that archive. The complete rerun passed. The script pins the Kubernetes node image by release digest, isolates kubeconfig, and removes the archive and test cluster. The CI job also invokes the kind test.
 
-After validation, kind reported no clusters and no matching test containers or volumes remained. Docker Desktop was left running. The tagged application image remains available as nexusflow:local. No remote deployment or GitHub Actions run took place.
+After validation, kind reported no clusters and no matching test containers or volumes remained. Docker Desktop was left running. The tagged application image remains available as nexusflow:local. This test used local infrastructure.
 
 The Kubernetes test used emptyDir storage, so it does not establish durability after PostgreSQL pod loss. CPU scaling and worker-node disruption were verified separately above. External ingress and persistent monitoring on Kubernetes remain untested. The monitored deployment was tested on Compose.
 
@@ -88,7 +88,7 @@ The race suite, Next.js production build and cross-process tracing passed locall
 | Security | go vet passed. The telemetry dependency update exposed a reachable golang.org/x/net finding. Upgraded from v0.63.0 to v0.65.0. Repeated govulncheck on cmd, internal and pkg reported no vulnerabilities. npm audit in web also returned zero. |
 | Performance | scripts/measure.ps1 replayed crash and restart with completion in 7.562 seconds. The 36-job bursts reached 19.11, 36.66 and 63.66 synthetic tasks/s with one, two and four workers. Sampled peak working sets were 25.55 MiB coordinator and 17.27 MiB per worker. [Report, raw data, pprof and EXPLAIN](benchmarks/README.md). |
 
-The revised CI workflow includes Linux race tests, frontend build and lint, process and browser checks, vulnerability scanning and a Compose build, startup and smoke test. See the latest deployment results above. Remote CI remains unverified. See the [startup and reproduction instructions](README.md).
+The revised CI workflow includes Linux race tests, frontend build and lint, process and browser checks, vulnerability scanning and a Compose build, startup and smoke test. See the latest deployment results above. Hosted run outcomes are recorded separately in the release report. See the [startup and reproduction instructions](README.md).
 
 ## Initial milestone evidence (historical)
 Executed git init, go mod init, go get, go mod tidy, gofmt, go fmt ./..., go vet ./..., go build -o .tools/ ./cmd/..., go test -cover ./..., targeted tests, Node browser and load scripts, and govulncheck ./.... The first test build had an incorrect testing.TB pointer. The first real database run caught shadowed workflow IDs in JSON. Concurrent test invocations initially interfered, so recovery tests now create separate schemas. Local sandbox loopback restrictions required running integration checks outside the sandbox. Port 8080 was occupied, so the documented default is 8787.

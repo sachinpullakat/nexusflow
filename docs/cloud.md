@@ -2,9 +2,9 @@
 
 ## Public read-only demo
 
-The Vercel build uses the Next.js static export. With no API origin it displays the 26 events in [recording.json](../web/app/recording.json). The recorder stopped a local worker after a lease, started another and required both recovery and a transient retry. No form accepts arbitrary work in this mode. The page needs no database or credentials. To regenerate it, build the Go binaries, set DATABASE_URL to a disposable database with no other workers, run `node scripts/record-demo.mjs` and review the JSON before committing.
+The [public Vercel demo](https://public-demo-orcin.vercel.app) uses the Next.js static export. With no API origin it displays the 26 events in [recording.json](../web/app/recording.json). The recorder stopped a local worker after a lease, started another and required both recovery and a transient retry. No form accepts arbitrary work in this mode. The page needs no database or credentials. To regenerate it, build the Go binaries, set DATABASE_URL to a disposable database with no other workers, run `node scripts/record-demo.mjs` and review the JSON before committing.
 
-From the repository root run `vercel login`, then `vercel --cwd web --prod` on a personal Hobby account. For Git import choose the web root, Other framework, npm ci, npm run build and out. The Vercel system variable VERCEL=1 enables root-relative assets. For a local reproduction set STANDALONE_DASHBOARD=1 and serve web/out at the root. The normal Go and Docker builds use /console/. Keep NEXT_PUBLIC_API_ORIGIN empty for the public demo. Only a verified permanent project URL belongs in a résumé.
+From the repository root run `vercel login`, then link the intended project with `vercel link --cwd web` and run `vercel deploy --cwd web --prod` on a personal Hobby account. For Git import choose the web root, Other framework, npm ci, npm run build and out. The Vercel system variable VERCEL=1 enables root-relative assets. For a local reproduction set STANDALONE_DASHBOARD=1 and serve web/out at the root. The normal Go and Docker builds use /console/. Keep NEXT_PUBLIC_API_ORIGIN empty for the public demo. Only a verified permanent project URL belongs in a résumé.
 
 ## Runtime and budget
 

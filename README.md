@@ -1,13 +1,13 @@
 # NexusFlow
 Run dependent tasks across workers and recover unfinished work when a worker disappears.
 
-**[Explore the read-only demo](https://public-demo-orcin.vercel.app)** · Select `sync` to inspect both attempts in a recorded run. No login required.
+[v1.0.0](https://github.com/sachinpullakat/nexusflow/releases/tag/v1.0.0) · [Hosted multi-node test](https://github.com/sachinpullakat/nexusflow/actions/runs/50982684445) · **[Explore the read-only demo](https://public-demo-orcin.vercel.app)** · Select `sync` to inspect both attempts in a recorded run. No login required.
 
 NexusFlow is a Go workflow engine for exploring a concrete question. If a worker disappears after starting a task, how can another worker finish it without accepting a late result from the first?
 
 **Four interrupted leases recovered on a second worker node.** In a local three-node kind cluster, all eight tasks finished in 23.419 s after a worker node was paused. Kubernetes first reported the node's readiness as Unknown at 45.313 s. Recovery came from lease expiry before that observation. Under CPU load the worker deployment scaled from two ready replicas to five and back to two. [Inspect the test output](docs/multi-node-validation.txt).
 
-[Explore 26 recorded events](web/app/recording.json) | [Hosting guide](docs/cloud.md) | [Architecture decisions](docs/adr.md) | [API](docs/openapi.json)
+[Release report](RELEASE_REPORT.md) | [Portfolio](PORTFOLIO_RELEASE.md) | [Explore 26 recorded events](web/app/recording.json) | [Hosting guide](docs/cloud.md) | [Architecture decisions](docs/adr.md) | [API](docs/openapi.json)
 
 Go workers coordinate through PostgreSQL. The Next.js console shows dependencies, attempts and execution history. OpenTelemetry, Prometheus and Grafana expose traces and metrics. This is a local infrastructure experiment with simulated handlers.
 
