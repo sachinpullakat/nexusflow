@@ -1,5 +1,7 @@
 # NexusFlow
-Execute distributed workflows reliably, even when infrastructure fails.
+Run dependent tasks across workers and recover unfinished work when a worker disappears.
+
+**[Explore the read-only demo](https://public-demo-orcin.vercel.app)** · Select `sync` to inspect both attempts in a recorded run. No login required.
 
 NexusFlow is a Go workflow engine for exploring a concrete question. If a worker disappears after starting a task, how can another worker finish it without accepting a late result from the first?
 
