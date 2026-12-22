@@ -1,0 +1,364 @@
+@import "tailwindcss";
+:root {
+  color-scheme: dark;
+  background: #090d13;
+  color: #a1afc2;
+  font:
+    14px/1.55 "Segoe UI",
+    system-ui,
+    sans-serif;
+  --line: #25303d;
+  --mint: #65dfc2;
+}
+.shell {
+  display: grid;
+  grid-template-columns: 214px minmax(0, 1fr);
+}
+aside {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 24px 16px;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  border-right: 1px solid var(--line);
+  background: #0d121a;
+}
+aside small {
+  margin: 38px 12px 8px;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+main {
+  padding: 24px 4%;
+  max-width: 1550px;
+  width: 100%;
+  margin: auto;
+  margin-top: 0;
+}
+strong,
+h1,
+h2,
+b {
+  font-weight: 600;
+  color: #edf3fa;
+  overflow-wrap: anywhere;
+}
+h1 {
+  font-size: 28px;
+  letter-spacing: -1px;
+}
+h2 {
+  font-size: 16px;
+}
+.brand,
+header,
+footer,
+button,
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.brand {
+  font-size: 21px;
+  letter-spacing: -0.8px;
+  padding-left: 10px;
+}
+svg.lucide {
+  width: 17px;
+  height: 17px;
+}
+.brand svg.lucide {
+  color: #091810;
+  background: var(--mint);
+  border-radius: 9px;
+  width: 32px;
+  height: 32px;
+  padding: 6px;
+}
+header,
+footer {
+  flex-wrap: wrap;
+  font-size: 13px;
+}
+main > header {
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+section header svg {
+  color: var(--mint);
+}
+footer {
+  border-top: 1px solid var(--line);
+  padding-top: 13px;
+  margin-top: 14px;
+}
+.bar {
+  justify-content: space-between;
+  margin: 18px 0;
+}
+button,
+input,
+textarea,
+select {
+  background: #151d29;
+  border: 1px solid #2c3948;
+  padding: 9px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  min-width: 0;
+}
+button {
+  cursor: pointer;
+  font-weight: 500;
+  color: #dbe6f2;
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+aside button {
+  background: transparent;
+  border: none;
+  color: #99a9be;
+  padding: 11px;
+}
+.logout {
+  margin-top: auto;
+}
+button:hover,
+.active,
+.chosen {
+  background: #14302e;
+  color: var(--mint);
+  border-color: #347568;
+}
+button.primary {
+  background: var(--mint);
+  color: #062921;
+  font-weight: 650;
+}
+.cards,
+.panels {
+  display: grid;
+  gap: 14px;
+  margin-bottom: 16px;
+  grid-template-columns: repeat(5, 1fr);
+}
+.panels {
+  grid-template-columns: minmax(325px, 2fr) minmax(0, 3fr);
+  margin-top: 16px;
+  align-items: start;
+}
+section,
+article,
+form {
+  border: 1px solid var(--line);
+  background: #101720;
+  padding: 18px;
+  border-radius: 13px;
+  min-width: 0;
+}
+article {
+  font-size: 13px;
+}
+b {
+  display: block;
+  font-size: 27px;
+  font-variant-numeric: tabular-nums;
+}
+article:nth-child(3) b {
+  color: var(--mint);
+}
+article:nth-child(4) b {
+  color: #ffa2ac;
+}
+.chart {
+  height: 130px;
+  margin-top: 16px;
+  font: 11px monospace;
+}
+.graph {
+  height: 270px;
+  margin: 18px 0;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+.graph .react-flow {
+  background: #0a1018;
+}
+.graph .react-flow__node-default {
+  background: #172130;
+  border: 1px solid #394b62;
+  border-radius: 10px;
+  padding: 12px;
+}
+.graph strong,
+code {
+  display: block;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+  margin: 5px 0;
+}
+.graph .react-flow__node.selected {
+  border-color: var(--mint);
+}
+em {
+  font: 500 12px system-ui;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-transform: capitalize;
+  border-radius: 30px;
+  color: #a7b9cf;
+  padding: 4px 8px;
+  background: color-mix(in srgb, currentColor 9%, transparent);
+}
+em:before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  background: currentColor;
+  border-radius: 10px;
+}
+.SUCCEEDED,
+.Online,
+.Live {
+  color: var(--mint);
+}
+.RUNNING,
+.READY {
+  color: #91bcff;
+}
+.RETRY_WAIT {
+  color: #ffc987;
+}
+.FAILED,
+.Offline,
+[role="alert"] {
+  color: #ff98ae;
+}
+.run {
+  background: transparent;
+  width: 100%;
+  justify-content: space-between;
+  text-align: left;
+  border-color: transparent;
+  margin: 4px 0;
+}
+.run.chosen {
+  background: #162a30;
+  border-color: #2f5958;
+}
+.run span:last-child {
+  text-align: right;
+}
+code {
+  color: #94a6bb;
+}
+.timeline {
+  max-height: 285px;
+  overflow: auto;
+}
+p {
+  margin: 10px 0;
+  overflow-wrap: anywhere;
+}
+.gate,
+.overlay {
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+  background: radial-gradient(ellipse at top, #133331, transparent 64%);
+}
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: #030810cc;
+  padding: 14px;
+}
+.overlay section,
+form {
+  width: min(540px, 94vw);
+  padding: 28px;
+}
+form h1 {
+  margin-top: 28px;
+}
+form input,
+form button,
+textarea {
+  width: 100%;
+  margin-top: 16px;
+  justify-content: center;
+}
+textarea {
+  height: 44vh;
+  font: 13px/1.6 monospace;
+}
+@media (max-width: 1050px) {
+  .shell {
+    display: block;
+  }
+  aside {
+    position: static;
+    height: auto;
+    flex-direction: row;
+    flex-wrap: wrap;
+    padding: 12px;
+  }
+  aside small {
+    display: none;
+  }
+  .logout {
+    margin: 0 0 0 auto;
+  }
+}
+@media (max-width: 760px) {
+  .cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .panels {
+    grid-template-columns: 100%;
+  }
+  .brand {
+    width: 100%;
+  }
+  aside button {
+    padding: 6px;
+  }
+  section,
+  article {
+    padding: 12px;
+  }
+  h1 {
+    font-size: 22px;
+  }
+  .bar {
+    gap: 6px;
+  }
+  .bar input {
+    width: 54%;
+  }
+  footer {
+    gap: 7px;
+  }
+}
+.graph .react-flow__controls button {
+  padding: 4px;
+  color: white;
+  fill: currentColor;
+}
+.graph .react-flow__controls svg {
+  fill: currentColor;
+  width: 14px;
+  height: 14px;
+}
+.graph .react-flow__edge-path {
+  stroke: #59877f;
+  stroke-width: 1.6;
+}

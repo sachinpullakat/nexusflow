@@ -1,0 +1,39 @@
+Selected output from node tests/kind.mjs --multi (exit 0)
+
+nexusflow-6aa2fd8c65-control-plane   Ready    control-plane   44s   v1.32.5
+nexusflow-6aa2fd8c65-worker          Ready    <none>          34s   v1.32.5
+nexusflow-6aa2fd8c65-worker2         Ready    <none>          34s   v1.32.5
+nexusflow-6aa2fd8c65-control-plane   Ready    control-plane   45s   v1.32.5
+nexusflow-6aa2fd8c65-worker          Ready    <none>          35s   v1.32.5   yes
+nexusflow-6aa2fd8c65-worker2         Ready    <none>          35s   v1.32.5   no
+deployment "postgres" successfully rolled out
+deployment "coordinator" successfully rolled out
+deployment "worker" successfully rolled out
+Smoke passed
+Pausing nexusflow-6aa2fd8c65-worker2 with 4 leases. Survivor: nexusflow-6aa2fd8c65-worker
+Cross-node completion ms 23419 reassigned 4 total tasks 8
+Node Ready condition during pause Unknown elapsed ms 45313
+Node rejoined. Run still succeeded.
+HPA 0 s cpu% 17 desired 2 ready 2
+HPA 1 s cpu% 17 desired 2 ready 2
+HPA 6 s cpu% 16 desired 2 ready 2
+HPA 12 s cpu% 16 desired 2 ready 2
+HPA 17 s cpu% 16 desired 2 ready 2
+HPA 22 s cpu% 60 desired 2 ready 2
+HPA 28 s cpu% 60 desired 2 ready 2
+HPA 33 s cpu% 60 desired 2 ready 2
+HPA 38 s cpu% 145 desired 5 ready 5
+Load finished 49 runs 2352 tasks 43434 ms
+HPA 44 s cpu% 145 desired 5 ready 5
+HPA 53 s cpu% 74 desired 5 ready 5
+HPA 61 s cpu% 74 desired 5 ready 5
+HPA 69 s cpu% 21 desired 5 ready 5
+HPA 78 s cpu% 21 desired 5 ready 5
+HPA 86 s cpu% 17 desired 5 ready 5
+HPA 94 s cpu% 21 desired 2 ready 2
+SuccessfulRescale   New size: 5; reason: cpu resource utilization (percentage of request) above target
+SuccessfulRescale   New size: 2; reason: All metrics below target
+Autoscaling passed: peak ready 5 highest sampled CPU% 145 final 2
+deployment "coordinator" successfully rolled out
+kind smoke and coordinator restart passed
+Deleted nodes: ["nexusflow-6aa2fd8c65-control-plane" "nexusflow-6aa2fd8c65-worker" "nexusflow-6aa2fd8c65-worker2"]

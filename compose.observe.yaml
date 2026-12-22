@@ -1,0 +1,41 @@
+services:
+  coordinator:
+    environment:
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://collector:4318
+      API_KEYS: '{"${NF_TOKEN:?generate token}":{"Tenant":"lab","Role":"operator"},"${NF_METRICS_TOKEN:?generate separate reader key}":{"Tenant":"lab","Role":"reader"}}'
+  worker:
+    environment:
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://collector:4318
+  collector:
+    image: otel/opentelemetry-collector:0.135.0
+    command: ["--config=/etc/otelcol/config.yaml"]
+    volumes: ["./observability/collector.yaml:/etc/otelcol/config.yaml:ro"]
+    ports: ["127.0.0.1:8888:8888"]
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    volumes:
+      - ./observability/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - metrics:/prometheus
+    secrets: [metrics_key]
+    ports: ["127.0.0.1:9090:9090"]
+  grafana:
+    image: grafana/grafana:12.1.0
+    ports: ["127.0.0.1:3000:3000"]
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD__FILE: /run/secrets/grafana_password
+      PROMETHEUS_URL: http://prometheus:9090
+      DASHBOARD_DIR: /etc/nexusflow
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+    secrets: [grafana_password]
+    volumes:
+      - ./observability/provisioning:/etc/grafana/provisioning:ro
+      - ./observability/dashboard.json:/etc/nexusflow/dashboard.json:ro
+      - grafana:/var/lib/grafana
+secrets:
+  metrics_key:
+    environment: NF_METRICS_TOKEN
+  grafana_password:
+    environment: GRAFANA_PASSWORD
+volumes:
+  metrics: {}
+  grafana: {}

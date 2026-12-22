@@ -1,0 +1,89 @@
+apiVersion: v1
+kind: ConfigMap
+metadata: {name: nexus}
+data: {LISTEN: ":8787", RPM: "300"}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: coordinator}
+spec:
+  selector: {app: coordinator}
+  ports: [{port: 8787}]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: coordinator}
+spec:
+  replicas: 2
+  selector:
+    matchLabels: {app: coordinator}
+  template:
+    metadata:
+      labels: {app: coordinator}
+    spec:
+      containers:
+        - name: coordinator
+          image: nexusflow:local
+          command: ["coordinator"]
+          envFrom:
+            - configMapRef: {name: nexus}
+          env:
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef: {name: nexus, key: DATABASE_URL}
+            - name: API_KEYS
+              valueFrom:
+                secretKeyRef: {name: nexus, key: API_KEYS}
+          readinessProbe:
+            httpGet: {path: /ready, port: 8787}
+          livenessProbe:
+            httpGet: {path: /health, port: 8787}
+          resources:
+            requests: {cpu: 100m, memory: 64Mi}
+            limits: {cpu: "1", memory: 512Mi}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: worker}
+spec:
+  replicas: 2
+  selector:
+    matchLabels: {app: worker}
+  template:
+    metadata:
+      labels: {app: worker}
+    spec:
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          # Exclude nodes where this worker cannot tolerate a NoSchedule taint.
+          nodeTaintsPolicy: Honor
+          whenUnsatisfiable: DoNotSchedule
+          labelSelector:
+            matchLabels: {app: worker}
+      containers:
+        - name: worker
+          image: nexusflow:local
+          command: ["worker"]
+          envFrom:
+            - configMapRef: {name: nexus}
+          env:
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef: {name: nexus, key: DATABASE_URL}
+          resources:
+            requests: {cpu: 100m, memory: 64Mi}
+            limits: {cpu: "1", memory: 512Mi}
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata: {name: worker}
+spec:
+  scaleTargetRef: {apiVersion: apps/v1, kind: Deployment, name: worker}
+  minReplicas: 2
+  maxReplicas: 8
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target: {type: Utilization, averageUtilization: 70}

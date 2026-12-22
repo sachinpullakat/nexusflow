@@ -1,0 +1,9 @@
+global:
+  scrape_interval: 5s
+  scrape_timeout: 4s
+scrape_configs:
+  - job_name: nexusflow
+    authorization:
+      credentials_file: /run/secrets/metrics_key
+    static_configs:
+      - targets: ['coordinator:8787']

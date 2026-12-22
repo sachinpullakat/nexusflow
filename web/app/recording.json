@@ -1,0 +1,312 @@
+{
+  "ID": "7M532GF3ROLMKVCG772J77L4FT",
+  "Workflow": {
+    "ID": "Order",
+    "Version": 1,
+    "Timeout": 45,
+    "Tasks": [
+      {
+        "ID": "reserve",
+        "Type": "inventory",
+        "Input": "",
+        "Depends": null,
+        "Priority": 0,
+        "Retries": 2,
+        "Backoff": 0,
+        "Timeout": 0,
+        "Delay": 1100,
+        "Failures": 0
+      },
+      {
+        "ID": "payment",
+        "Type": "payment",
+        "Input": "",
+        "Depends": [
+          "reserve"
+        ],
+        "Priority": 0,
+        "Retries": 0,
+        "Backoff": 0,
+        "Timeout": 0,
+        "Delay": 500,
+        "Failures": 0
+      },
+      {
+        "ID": "sync",
+        "Type": "transient",
+        "Input": "",
+        "Depends": [
+          "reserve"
+        ],
+        "Priority": 0,
+        "Retries": 2,
+        "Backoff": 0,
+        "Timeout": 0,
+        "Delay": 400,
+        "Failures": 0
+      },
+      {
+        "ID": "receipt",
+        "Type": "notify",
+        "Input": "",
+        "Depends": [
+          "payment",
+          "sync"
+        ],
+        "Priority": 0,
+        "Retries": 0,
+        "Backoff": 0,
+        "Timeout": 0,
+        "Delay": 250,
+        "Failures": 0
+      }
+    ]
+  },
+  "State": "SUCCEEDED",
+  "Slots": {
+    "payment": {
+      "State": "SUCCEEDED",
+      "Worker": "3NBTJ6QLIVOOJR67XWVL2BUIFD",
+      "Output": "payment simulated",
+      "Attempt": 1,
+      "Until": "2026-12-22T10:55:53.746221+05:30",
+      "Deadline": "2026-12-22T10:56:47.746221+05:30"
+    },
+    "receipt": {
+      "State": "SUCCEEDED",
+      "Worker": "3NBTJ6QLIVOOJR67XWVL2BUIFD",
+      "Output": "notify simulated",
+      "Attempt": 1,
+      "Until": "2026-12-22T10:55:54.810669+05:30",
+      "Deadline": "2026-12-22T10:56:48.810669+05:30"
+    },
+    "reserve": {
+      "State": "SUCCEEDED",
+      "Worker": "3NBTJ6QLIVOOJR67XWVL2BUIFD",
+      "Output": "inventory simulated",
+      "Attempt": 2,
+      "Until": "2026-12-22T10:55:52.62907+05:30",
+      "Deadline": "2026-12-22T10:56:46.62907+05:30"
+    },
+    "sync": {
+      "State": "SUCCEEDED",
+      "Worker": "3NBTJ6QLIVOOJR67XWVL2BUIFD",
+      "Output": "transient simulated",
+      "Attempt": 2,
+      "Until": "2026-12-22T10:55:54.405929+05:30",
+      "Deadline": "2026-12-22T10:56:48.405929+05:30"
+    }
+  },
+  "Events": [
+    {
+      "At": "2026-12-22T10:55:40.103959+05:30",
+      "Task": "",
+      "State": "RUNNING",
+      "Worker": "",
+      "Reason": "",
+      "Attempt": 0
+    },
+    {
+      "At": "2026-12-22T10:55:40.103959+05:30",
+      "Task": "reserve",
+      "State": "READY",
+      "Worker": "",
+      "Reason": "",
+      "Attempt": 0
+    },
+    {
+      "At": "2026-12-22T10:55:40.421265+05:30",
+      "Task": "reserve",
+      "State": "LEASED",
+      "Worker": "IRDZ3J6SGRVWV5F5R4CUYNZBUX",
+      "Reason": "",
+      "Attempt": 1
+    },
+    {
+      "At": "2026-12-22T10:55:40.421265+05:30",
+      "Task": "reserve",
+      "State": "RUNNING",
+      "Worker": "IRDZ3J6SGRVWV5F5R4CUYNZBUX",
+      "Reason": "",
+      "Attempt": 1
+    },
+    {
+      "At": "2026-12-22T10:55:46.477405+05:30",
+      "Task": "reserve",
+      "State": "RETRY_WAIT",
+      "Worker": "IRDZ3J6SGRVWV5F5R4CUYNZBUX",
+      "Reason": "lease expired",
+      "Attempt": 1
+    },
+    {
+      "At": "2026-12-22T10:55:46.62907+05:30",
+      "Task": "reserve",
+      "State": "READY",
+      "Worker": "IRDZ3J6SGRVWV5F5R4CUYNZBUX",
+      "Reason": "",
+      "Attempt": 1
+    },
+    {
+      "At": "2026-12-22T10:55:46.62907+05:30",
+      "Task": "reserve",
+      "State": "LEASED",
+      "Worker": "3NBTJ6QLIVOOJR67XWVL2BUIFD",
+      "Reason": "",
+      "Attempt": 2
+    },
+    {
+      "At": "2026-12-22T10:55:46.62907+05:30",
+      "Task": "reserve",
+      "State": "RUNNING",
+      "Worker": "3NBTJ6QLIVOOJR67XWVL2BUIFD",
+      "Reason": "",
+      "Attempt": 2
+    },
+    {
+      "At": "2026-12-22T10:55:47.742827+05:30",
+      "Task": "reserve",
+      "State": "SUCCEEDED",
+      "Worker": "3NBTJ6QLIVOOJR67XWVL2BUIFD",
+      "Reason": "",
+      "Attempt": 2
+    },
+    {
+      "At": "2026-12-22T10:55:47.742827+05:30",
+      "Task": "payment",
+      "State": "READY",
+      "Worker": "",
+      "Reason": "",
+      "Attempt": 0
+    },
+    {
+      "At": "2026-12-22T10:55:47.742827+05:30",
+      "Task": "sync",
+      "State": "READY",
+      "Worker": "",
+      "Reason": "",
+      "Attempt": 0
+    },
+    {
+      "At": "2026-12-22T10:55:47.746221+05:30",
+      "Task": "payment",
+      "State": "LEASED",
+      "Worker": "3NBTJ6QLIVOOJR67XWVL2BUIFD",
+      "Reason": "",
+      "Attempt": 1
+    },
+    {
+      "At": "2026-12-22T10:55:47.746221+05:30",
+      "Task": "payment",
+      "State": "RUNNING",
+      "Worker": "3NBTJ6QLIVOOJR67XWVL2BUIFD",
+      "Reason": "",
+      "Attempt": 1
+    },
+    {
+      "At": "2026-12-22T10:55:47.856115+05:30",
+      "Task": "sync",
+      "State": "LEASED",
+      "Worker": "3NBTJ6QLIVOOJR67XWVL2BUIFD",
+      "Reason": "",
+      "Attempt": 1
+    },
+    {
+      "At": "2026-12-22T10:55:47.856115+05:30",
+      "Task": "sync",
+      "State": "RUNNING",
+      "Worker": "3NBTJ6QLIVOOJR67XWVL2BUIFD",
+      "Reason": "",
+      "Attempt": 1
+    },
+    {
+      "At": "2026-12-22T10:55:48.252043+05:30",
+      "Task": "payment",
+      "State": "SUCCEEDED",
+      "Worker": "3NBTJ6QLIVOOJR67XWVL2BUIFD",
+      "Reason": "",
+      "Attempt": 1
+    },
+    {
+      "At": "2026-12-22T10:55:48.259751+05:30",
+      "Task": "sync",
+      "State": "RETRY_WAIT",
+      "Worker": "3NBTJ6QLIVOOJR67XWVL2BUIFD",
+      "Reason": "transient failure",
+      "Attempt": 1
+    },
+    {
+      "At": "2026-12-22T10:55:48.405929+05:30",
+      "Task": "sync",
+      "State": "READY",
+      "Worker": "3NBTJ6QLIVOOJR67XWVL2BUIFD",
+      "Reason": "",
+      "Attempt": 1
+    },
+    {
+      "At": "2026-12-22T10:55:48.405929+05:30",
+      "Task": "sync",
+      "State": "LEASED",
+      "Worker": "3NBTJ6QLIVOOJR67XWVL2BUIFD",
+      "Reason": "",
+      "Attempt": 2
+    },
+    {
+      "At": "2026-12-22T10:55:48.405929+05:30",
+      "Task": "sync",
+      "State": "RUNNING",
+      "Worker": "3NBTJ6QLIVOOJR67XWVL2BUIFD",
+      "Reason": "",
+      "Attempt": 2
+    },
+    {
+      "At": "2026-12-22T10:55:48.809174+05:30",
+      "Task": "sync",
+      "State": "SUCCEEDED",
+      "Worker": "3NBTJ6QLIVOOJR67XWVL2BUIFD",
+      "Reason": "",
+      "Attempt": 2
+    },
+    {
+      "At": "2026-12-22T10:55:48.809174+05:30",
+      "Task": "receipt",
+      "State": "READY",
+      "Worker": "",
+      "Reason": "",
+      "Attempt": 0
+    },
+    {
+      "At": "2026-12-22T10:55:48.810669+05:30",
+      "Task": "receipt",
+      "State": "LEASED",
+      "Worker": "3NBTJ6QLIVOOJR67XWVL2BUIFD",
+      "Reason": "",
+      "Attempt": 1
+    },
+    {
+      "At": "2026-12-22T10:55:48.810669+05:30",
+      "Task": "receipt",
+      "State": "RUNNING",
+      "Worker": "3NBTJ6QLIVOOJR67XWVL2BUIFD",
+      "Reason": "",
+      "Attempt": 1
+    },
+    {
+      "At": "2026-12-22T10:55:49.062315+05:30",
+      "Task": "receipt",
+      "State": "SUCCEEDED",
+      "Worker": "3NBTJ6QLIVOOJR67XWVL2BUIFD",
+      "Reason": "",
+      "Attempt": 1
+    },
+    {
+      "At": "2026-12-22T10:55:49.062315+05:30",
+      "Task": "",
+      "State": "SUCCEEDED",
+      "Worker": "",
+      "Reason": "",
+      "Attempt": 0
+    }
+  ],
+  "Created": "2026-12-22T10:55:40.103959+05:30",
+  "Updated": "2026-12-22T10:55:49.062315+05:30"
+}

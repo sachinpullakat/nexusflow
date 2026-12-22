@@ -1,0 +1,34 @@
+# Paid reference blueprint. Do not apply without reviewing the cost.
+services:
+  - type: web
+    name: nexusflow-api
+    runtime: docker
+    region: oregon
+    plan: 0.5c-512mb
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /ready
+    autoDeployTrigger: "off"
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase: {name: nexusflow-db, property: connectionString}
+      - {key: REQUIRE_DB_TLS, value: "true"}
+      - {key: API_KEYS, sync: false}
+      - {key: DASHBOARD_ORIGIN, sync: false}
+      - {key: DEMO_MODE, value: "false"}
+  - type: worker
+    name: nexusflow-worker
+    runtime: docker
+    region: oregon
+    plan: 0.5c-512mb
+    dockerfilePath: ./Dockerfile
+    dockerCommand: worker -slots=2
+    autoDeployTrigger: "off"
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase: {name: nexusflow-db, property: connectionString}
+      - {key: REQUIRE_DB_TLS, value: "true"}
+databases:
+  - name: nexusflow-db
+    region: oregon
+    plan: 0.1c-256mb
+    ipAllowList: []

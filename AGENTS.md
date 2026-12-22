@@ -1,0 +1,1 @@
+Keep transitions in internal/engine. Lock execution rows before mutation. Never log credentials or inputs. Run gofmt, go vet and go test ./... with an isolated TEST_DATABASE_URL. Report skipped checks.

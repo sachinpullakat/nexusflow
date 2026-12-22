@@ -1,0 +1,32 @@
+=== RUN   TestClaimPlan
+    plan_test.go:49: Limit  (cost=1170.56..1170.57 rows=1 width=27) (actual time=1.626..1.626 rows=1.00 loops=1)
+    plan_test.go:49:   Buffers: local hit=419
+    plan_test.go:49:   ->  LockRows  (cost=1170.56..1176.96 rows=512 width=27) (actual time=1.625..1.626 rows=1.00 loops=1)
+    plan_test.go:49:         Buffers: local hit=419
+    plan_test.go:49:         ->  Sort  (cost=1170.56..1171.84 rows=512 width=27) (actual time=1.621..1.622 rows=1.00 loops=1)
+    plan_test.go:49:               Sort Key: priority DESC, created
+    plan_test.go:49:               Sort Method: quicksort  Memory: 48kB
+    plan_test.go:49:               Buffers: local hit=418
+    plan_test.go:49:               ->  Seq Scan on runs  (cost=0.00..1168.00 rows=512 width=27) (actual time=0.020..1.563 rows=500.00 loops=1)
+    plan_test.go:49:                     Filter: (due <= now())
+    plan_test.go:49:                     Rows Removed by Filter: 49500
+    plan_test.go:49:                     Buffers: local hit=418
+    plan_test.go:49: Planning:
+    plan_test.go:49:   Buffers: shared hit=38
+    plan_test.go:49: Planning Time: 7.675 ms
+    plan_test.go:49: Execution Time: 1.651 ms
+    plan_test.go:49: Limit  (cost=0.15..2.65 rows=1 width=27) (actual time=0.028..0.029 rows=1.00 loops=1)
+    plan_test.go:49:   Buffers: local hit=2 read=1
+    plan_test.go:49:   ->  LockRows  (cost=0.15..1282.94 rows=512 width=27) (actual time=0.028..0.028 rows=1.00 loops=1)
+    plan_test.go:49:         Buffers: local hit=2 read=1
+    plan_test.go:49:         ->  Index Scan using queue on runs  (cost=0.15..1277.82 rows=512 width=27) (actual time=0.027..0.027 rows=1.00 loops=1)
+    plan_test.go:49:               Filter: (due <= now())
+    plan_test.go:49:               Index Searches: 1
+    plan_test.go:49:               Buffers: local hit=1 read=1
+    plan_test.go:49: Planning:
+    plan_test.go:49:   Buffers: shared hit=4, local read=1
+    plan_test.go:49: Planning Time: 4.098 ms
+    plan_test.go:49: Execution Time: 0.048 ms
+--- PASS: TestClaimPlan (0.12s)
+PASS
+ok  	nexusflow/internal/store	0.317s

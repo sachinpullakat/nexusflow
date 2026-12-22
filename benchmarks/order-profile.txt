@@ -1,0 +1,15 @@
+File: order.test.exe
+Type: cpu
+Time: 2026-12-21 22:41:43 IST
+Duration: 1.18s, Total samples = 1230ms (103.93%)
+Showing nodes accounting for 740ms, 60.16% of 1230ms total
+Showing top 8 nodes out of 106
+      flat  flat%   sum%        cum   cum%
+     150ms 12.20% 12.20%     1070ms 86.99%  nexusflow/internal/engine.Definition.Order
+     120ms  9.76% 21.95%      240ms 19.51%  internal/runtime/maps.(*Map).getWithoutKeySmallFastStr
+     110ms  8.94% 30.89%      110ms  8.94%  internal/runtime/maps.ctrlGroup.matchH2 (inline)
+     100ms  8.13% 39.02%      100ms  8.13%  internal/runtime/maps.memHashAES
+      80ms  6.50% 45.53%      260ms 21.14%  internal/runtime/maps.(*Map).putSlotSmallFastStr
+      60ms  4.88% 50.41%       60ms  4.88%  internal/runtime/maps.(*groupReference).key (inline)
+      60ms  4.88% 55.28%      300ms 24.39%  runtime.mapaccess2_faststr
+      60ms  4.88% 60.16%      360ms 29.27%  runtime.mapassign_faststr

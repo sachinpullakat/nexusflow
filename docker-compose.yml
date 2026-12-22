@@ -1,0 +1,41 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?generate hex password}
+    volumes: [data:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres"]
+      interval: 3s
+      retries: 20
+  coordinator:
+    build: .
+    restart: on-failure
+    depends_on:
+      db: {condition: service_healthy}
+    environment:
+      DATABASE_URL: &url postgres://postgres:${DB_PASSWORD}@db/postgres?sslmode=disable
+      OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-}
+      DEMO_MODE: "${DEMO_MODE:-false}"
+      LISTEN: ":8787"
+      API_KEYS: '{"${NF_TOKEN:?generate token}":{"Tenant":"lab","Role":"operator"}}'
+    ports: ["127.0.0.1:8787:8787"]
+    healthcheck:
+      test: ["CMD","wget","-qO-","http://127.0.0.1:8787/ready"]
+      interval: 10s
+    mem_limit: 512m
+  worker:
+    build: .
+    command: [worker]
+    restart: on-failure
+    depends_on:
+      db: {condition: service_healthy}
+    environment:
+      DATABASE_URL: *url
+      OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-}
+    deploy:
+      replicas: 2
+      resources:
+        limits: {memory: 256M}
+volumes:
+  data: {}

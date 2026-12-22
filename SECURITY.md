@@ -1,0 +1,8 @@
+# Trust boundaries
+The API protects workflow inputs, history and scheduling authority against untrusted callers. Supply API_KEYS as a JSON map of random bearer tokens to Tenant and Role (reader or operator). Keys require at least 24 characters. Rotate by replacing configuration and restarting replicas. Use TLS at a trusted reverse proxy, a private DB network, encrypted database connections and restricted database roles outside local development.
+
+A tenant predicate guards reads and cancellation. Registration and deduplication include tenant in their unique keys. Workers have cross-tenant DB access. Fleet IDs and capacity are shared. There is no row-level security. Compromising a worker compromises the queue. Use separate deployments for mutually hostile customers.
+
+Set DEMO_MODE=true only in development for transient and permanent failure simulations. Never send telemetry to an untrusted endpoint. The OTLP exporter transmits run and task identifiers. The API bounds definitions at 64 KiB, tasks at 128 and retries at 12. Handlers take plain strings and never invoke a shell or outbound HTTP. Avoid secrets in inputs. Results, inputs and event history persist in plaintext JSON. Mutation logs contain tenant, request ID and path. Do not put credentials in paths. RPM limits requests per token per minute per process. Long-lived SSE streams and large histories can exhaust resources. Limit streams and body sizes at ingress and monitor disk usage.
+
+Do not expose development PostgreSQL trust authentication publicly. Report vulnerabilities privately to the repository owner with synthetic examples only.

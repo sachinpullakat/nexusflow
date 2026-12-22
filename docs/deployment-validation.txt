@@ -1,0 +1,32 @@
+Selected lines from node scripts/validate-local.mjs on Docker Desktop (exit 0)
+
+kind v0.29.0 go1.24.2 windows/amd64
+Client Version: v1.32.5
+Compose configurations and client tools verified
+Smoke passed
+Provisioned dashboard, authenticated scrape and reader restriction passed
+Successful runs / s 0.008451333333333333
+Mean workflow duration 0.180687
+Ready tasks 0
+Active workers 2
+Retries / s 0
+Failed runs / s 0
+Expired leases / s 0
+Mean attempt duration 0.10323933333333334
+Busy worker slots 0
+Failed attempts / s 0
+Live observability passed
+nexusflow-6c9d0524b9-control-plane   Ready    control-plane   30s   v1.32.5
+deployment "postgres" successfully rolled out
+horizontalpodautoscaler.autoscaling/worker created
+deployment "coordinator" successfully rolled out
+deployment "worker" successfully rolled out
+Smoke passed
+pod "worker-85f49dbf9d-6mwb7" deleted
+pod "worker-85f49dbf9d-7g7p4" deleted
+Worker pod replacement to completion (ms) 14132
+deployment "worker" successfully rolled out
+deployment "coordinator" successfully rolled out
+kind smoke and coordinator restart passed
+Deleted nodes: ["nexusflow-6c9d0524b9-control-plane"]
+Compose and Kubernetes validation passed

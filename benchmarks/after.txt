@@ -1,0 +1,9 @@
+goos: windows
+goarch: amd64
+pkg: nexusflow/internal/engine
+cpu: Intel(R) Core(TM) Ultra 5 225H
+BenchmarkOrder-14    	 1922972	       620.0 ns/op	      64 B/op	       2 allocs/op
+BenchmarkOrder-14    	 2209137	       598.7 ns/op	      64 B/op	       2 allocs/op
+BenchmarkOrder-14    	 1820635	       634.7 ns/op	      64 B/op	       2 allocs/op
+PASS
+ok  	nexusflow/internal/engine	4.795s

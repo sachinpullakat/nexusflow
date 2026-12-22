@@ -1,0 +1,14 @@
+id: checkout
+version: 1
+tasks:
+  - id: reserve
+    type: inventory
+    delay: 2000
+    retries: 2
+  - id: charge
+    type: transient
+    retries: 2
+    delay: 1000
+  - id: receipt
+    type: notify
+    depends: [reserve, charge]
