@@ -22,6 +22,14 @@
 
 ## Public deployment after v1.0.0
 
+### Git deployment repair
+
+An automatic Git deployment served HTTP 404 because Vercel treated the repository root as a static site. The previous working upload had been built from the web directory with locally generated assets. Rolling back restored the public alias. [The fix](https://github.com/sachinpullakat/nexusflow/commit/3235cd058e28c6079a05653177586d46b7f8f090) keeps the repository root so the build has both the Go sources and the Next.js project. Only `web/out` is published.
+
+Vercel built that commit from Git, verified the compiler archive and passed the exported homepage, lease recovery and retry checks. After promotion, the public browser test passed and the deployed engine matched the local SHA-256 digest. The [Actions workflow](https://github.com/sachinpullakat/nexusflow/actions/runs/50988425241) uses the same build script plus Playwright. Vercel runs its own export checks independently of Actions. Share the [stable public URL](https://public-demo-orcin.vercel.app) since individual deployments retain their original contents.
+
+### Interactive demo
+
 **Live browser execution verified.** On the public Vercel Hobby alias, Playwright started a fresh order, observed RUNNING and SUCCEEDED, verified the expired reservation lease and transient sync failure, checked two attempts for each and counted four successful DAG nodes. At 390 px it started another run, stopped it and returned to the recording without horizontal overflow. No /v1/ requests were observed. The downloaded WebAssembly file matched the locally compiled SHA-256 digest.
 
 The [browser entry point](cmd/browser/main_js_wasm.go) uses the same Go engine as the distributed deployment. It intentionally abandons a claim and executes simulated jobs in memory. Only one fixed workflow runs at a time per page. The workflow timeout is 18 seconds with a 25-second browser watchdog. No remote work queue, database credentials or arbitrary submissions are exposed. The 26-event recording remains separate. The v1.0.0 tag predates this addition.
