@@ -42,8 +42,7 @@ jobs:
       - name: Verify browser-only Go engine and recovery demo
         run: |
           GOOS=js GOARCH=wasm go vet ./cmd/browser
-          node scripts/build-browser.mjs
-          STANDALONE_DASHBOARD=1 npm --prefix web run build
+            bash scripts/build-vercel.sh
           node tests/recorded.cjs
       - run: go run golang.org/x/vuln/cmd/govulncheck@v1.11.0 ./cmd/... ./internal/... ./pkg/...
       - name: Validate stack and observability

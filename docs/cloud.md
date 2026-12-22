@@ -17,7 +17,11 @@ Remove-Item Env:STANDALONE_DASHBOARD
 node tests/recorded.cjs
 ```
 
-The browser check requires Python 3 and the Playwright setup in the README. The build script writes the Go runtime shim, license and engine to ignored web/public/demo. Run it before deploying with the Vercel CLI. A plain Git import without this step only serves the recording. The Docker console continues to use the authenticated API.
+The browser check requires Python 3 and the Playwright setup in the README. The build script writes the Go runtime shim, license and engine to ignored web/public/demo. The Docker console continues to use the authenticated API.
+
+### Production Git deployments
+
+Use the repository root (`.`) and the Other framework preset. The [root configuration](../vercel.json) installs the locked web dependencies and runs [the same build as CI](../scripts/build-vercel.sh). The script compiles the engine, exports Next.js and checks the homepage and an actual recovery run in the exported worker before publishing only `web/out`. When changing Go versions, update the Linux compiler checksum from the official Go downloads page. Keep the production project connected to main and use the stable public alias for sharing.
 
 ### Free hosting assessment
 
@@ -35,7 +39,7 @@ The current [Vercel Hobby](https://vercel.com/docs/plans/hobby) deployment uses 
 
 The [public Vercel demo](https://public-demo-orcin.vercel.app) uses the Next.js static export. With no API origin it displays the 26 events in [recording.json](../web/app/recording.json). The recorder stopped a local worker after a lease, started another and required both recovery and a transient retry. No form accepts arbitrary work in this mode. The page needs no database or credentials. To regenerate it, build the Go binaries, set DATABASE_URL to a disposable database with no other workers, run `node scripts/record-demo.mjs` and review the JSON before committing.
 
-From the repository root run `vercel login`, then link the intended project with `vercel link --cwd web` and run `vercel deploy --cwd web --prod` on a personal Hobby account. For Git import choose the web root, Other framework, npm ci, npm run build and out. The Vercel system variable VERCEL=1 enables root-relative assets. For a local reproduction set STANDALONE_DASHBOARD=1 and serve web/out at the root. The normal Go and Docker builds use /console/. Keep NEXT_PUBLIC_API_ORIGIN empty for the public demo. Only a verified permanent project URL belongs in a résumé.
+For a local reproduction set STANDALONE_DASHBOARD=1 and serve web/out at the root. The normal Go and Docker builds use /console/. The production Git build explicitly clears NEXT_PUBLIC_API_ORIGIN. Use a separate project for an operator console.
 
 ## Runtime and budget
 
